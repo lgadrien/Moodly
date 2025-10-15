@@ -1,4 +1,5 @@
 version: "3.9"
+
 services:
   moodly_db:
     image: postgres:16
@@ -7,8 +8,17 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: moodly
+      POSTGRES_DB: moodly_db
     ports:
       - "5432:5432"
     volumes:
       - ./db-data:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - moodly_db
